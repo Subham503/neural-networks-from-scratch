@@ -6,7 +6,27 @@ This document explains the theory and reasoning behind the concepts explored in 
 
 ---
 
-## 1. The Artificial Neuron
+## 1. Biological vs Artificial Neuron
+
+The artificial neuron is inspired by the biological neuron. Each part of the biological cell has a rough mathematical counterpart.
+
+| Biological Neuron | Artificial Neuron |
+|---|---|
+| Dendrites receive signals from other neurons. | Inputs receive numerical values. |
+| Synapses determine the strength of incoming signals. | Weights determine the influence of each input. |
+| Cell body processes incoming signals. | Weighted summation combines inputs using weights and bias. |
+| Generates an electrical impulse when sufficiently stimulated. | Activation function transforms the weighted sum into an output. |
+| Axon transmits signals to other neurons. | Output is passed to the next neuron or layer. |
+| Learns through changes in synaptic connections. | Learns by adjusting weights and biases during training. |
+
+**Key difference:**
+
+- **Biological neuron:** A living cell that communicates through electrochemical signals.
+- **Artificial neuron:** A mathematical model that processes numerical inputs using weights, bias, and an activation function.
+
+**Key understanding:** Artificial neurons are simplified mathematical abstractions inspired by biological neurons. They do not replicate the complete functioning of the human brain.
+
+## 2. The Artificial Neuron
 
 An artificial neuron is a basic computational unit in a neural network. It receives numerical inputs, assigns importance to them using weights, adds a bias, and transforms the result into an output.
 
@@ -17,7 +37,7 @@ An artificial neuron is a basic computational unit in a neural network. It recei
 
 A neuron learns by adjusting its weights and bias so that its predictions become more useful for the task.
 
-## 2. Weighted Sum
+## 3. Weighted Sum
 
 Before activation, the neuron combines its inputs into a single value called the weighted sum or pre-activation:
 
@@ -31,11 +51,11 @@ Each input is scaled by its corresponding weight. The bias is then added. The re
 
 **Intuition:** A larger weight gives an input more influence on the weighted sum. The bias shifts the result even when the inputs are zero.
 
-## 3. Activation Functions
+## 4. Activation Functions
 
 An activation function transforms the weighted sum into the neuron's output. It introduces non-linearity, which allows a neural network to represent relationships more complex than a single linear or affine transformation.
 
-### 3.1 ReLU
+### 4.1 ReLU
 
 The Rectified Linear Unit is defined as:
 
@@ -46,7 +66,7 @@ $$\operatorname{ReLU}(z) = \max(0, z)$$
 
 ReLU is simple and widely used in hidden layers. Its zero output for negative inputs also means its derivative is zero on that side (with a conventional choice at zero).
 
-### 3.2 Sigmoid
+### 4.2 Sigmoid
 
 The sigmoid function maps any real-valued input into the range between zero and one:
 
@@ -58,13 +78,62 @@ Its derivative can be written in terms of its output $a$:
 
 $$\frac{da}{dz} = a(1 - a)$$
 
-### 3.3 Why Non-Linearity Matters
+### 4.3 Tanh
+
+The hyperbolic tangent maps any real-valued input into the range between negative one and one:
+
+$$\tanh(z) = \frac{e^{z} - e^{-z}}{e^{z} + e^{-z}}, \qquad -1 < \tanh(z) < 1$$
+
+- Large positive inputs approach $1$.
+- Large negative inputs approach $-1$.
+- An input of $0$ produces $0$.
+
+Unlike sigmoid, tanh is **zero-centered**: its output range is symmetric around zero.
+
+| Input ($z$) | $\tanh(z)$ |
+|---:|---:|
+| -2 | -0.9640 |
+| -1 | -0.7616 |
+| 0 | 0 |
+| 1 | 0.7616 |
+| 2 | 0.9640 |
+
+Like sigmoid, tanh flattens out for large $|z|$, so its gradient becomes small there. Its derivative, in terms of its output $a$, is:
+
+$$\frac{da}{dz} = 1 - a^2$$
+
+### 4.4 Linear
+
+The linear activation returns the input unchanged:
+
+$$f(z) = z, \qquad -\infty < f(z) < +\infty$$
+
+- Positive input gives the same positive output.
+- Negative input gives the same negative output.
+- Zero input gives zero.
+
+Unlike sigmoid, ReLU, and tanh, it does not restrict the output to a particular range. Its derivative is constant:
+
+$$\frac{da}{dz} = 1$$
+
+Because it adds no non-linearity, a layer with linear activation is still just an affine transformation (see 4.6). It is typically used where an unbounded numeric output is needed, such as regression.
+
+### 4.5 Activation Comparison
+
+| Activation | Formula | Output range | Zero-centered | Adds non-linearity |
+|---|---|---|---|---|
+| ReLU | $\max(0, z)$ | $[0, \infty)$ | No | Yes |
+| Sigmoid | $\frac{1}{1+e^{-z}}$ | $(0, 1)$ | No | Yes |
+| Tanh | $\frac{e^{z}-e^{-z}}{e^{z}+e^{-z}}$ | $(-1, 1)$ | Yes | Yes |
+| Linear | $z$ | $(-\infty, \infty)$ | Yes | No |
+
+### 4.6 Why Non-Linearity Matters
 
 Stacking affine layers without a non-linear activation still results in one affine transformation. In other words, adding more such layers does not by itself allow the network to learn more complex non-linear patterns.
 
 Activation functions break this restriction by introducing non-linearity between transformations.
 
-## 4. From Prediction to Loss
+## 5. From Prediction to Loss
 
 A prediction alone does not tell us how well a neuron is performing. We need a loss function to measure the difference between the prediction and the target.
 
@@ -78,7 +147,7 @@ $$\frac{dL}{da} = a - y$$
 
 The loss provides a quantity that learning can try to minimize. The derivative tells us how the loss changes when the prediction changes.
 
-## 5. Derivatives and the Chain Rule
+## 6. Derivatives and the Chain Rule
 
 A derivative measures how sensitive one quantity is to a change in another. In a neuron, the loss depends on the prediction, the prediction depends on the activation, and the activation depends on the weighted sum and parameters.
 
@@ -100,7 +169,7 @@ Therefore, the chain rule tells us how a small change in a weight affects the fi
 
 **Key idea:** We do not need to differentiate the entire network in one step. We can calculate local derivatives and multiply them along the path.
 
-## 6. Gradient Descent and Weight Updates
+## 7. Gradient Descent and Weight Updates
 
 Once we know the gradient of the loss with respect to a parameter, we can update that parameter in the direction that reduces the loss.
 
@@ -124,7 +193,7 @@ for each parameter:
 
 Gradient descent is an iterative process: predict, measure loss, calculate gradients, update parameters, and repeat.
 
-## 7. Numerical and Analytical Differentiation
+## 8. Numerical and Analytical Differentiation
 
 There are two ways used in the notebook to obtain or check derivatives.
 
@@ -139,7 +208,7 @@ Here, $h$ is a small perturbation. A small $h$ gives a local estimate, but extre
 
 Numerical differentiation is useful as an independent check of an analytical derivative. It is generally more computationally expensive than backpropagation for large models, so it is mainly used for testing.
 
-## 8. Computational Graphs
+## 9. Computational Graphs
 
 A computational graph represents a calculation as connected operations.
 
@@ -152,15 +221,15 @@ For example, if $c = a + b$ and $L = c \times d$, the graph records that the fin
 
 The graph makes the dependency structure explicit. That structure is what allows an automatic differentiation engine to work out which local derivatives must be applied.
 
-## 9. Backpropagation and Gradient Flow
+## 10. Backpropagation and Gradient Flow
 
 Backpropagation calculates how the final output or loss changes with respect to earlier values in the computational graph. It applies the chain rule repeatedly, moving backward from the output.
 
-### 9.1 Forward Pass
+### 10.1 Forward Pass
 
 The forward pass evaluates each operation in dependency order and stores the resulting values. It produces the final prediction or loss.
 
-### 9.2 Backward Pass
+### 10.2 Backward Pass
 
 The backward pass starts at the final result and propagates gradients toward the inputs. For a scalar final output $L$, the initial gradient is:
 
@@ -168,7 +237,7 @@ $$\frac{\partial L}{\partial L} = 1$$
 
 Each earlier node receives a gradient based on the operation that produced its child node.
 
-### 9.3 Local Derivatives
+### 10.3 Local Derivatives
 
 A local derivative describes how an operation's immediate output changes with respect to one of its inputs.
 
@@ -184,7 +253,7 @@ $$c = a \times b$$
 
 $$\frac{\partial c}{\partial a} = b, \qquad \frac{\partial c}{\partial b} = a$$
 
-### 9.4 Upstream Gradients
+### 10.4 Upstream Gradients
 
 An upstream gradient is the gradient arriving at a node from the later operation that depends on it.
 
@@ -200,7 +269,7 @@ $$b.\text{grad} = 2 \times 4 = 8$$
 
 This is the local application of the chain rule.
 
-## 10. Gradient Accumulation
+## 11. Gradient Accumulation
 
 A variable can influence the final output through more than one computational path. Each path contributes a gradient, and all contributions must be added.
 
@@ -228,11 +297,11 @@ input.grad += upstream_gradient * local_derivative
 
 The `+=` operation preserves contributions from all paths leading to the same variable.
 
-## 11. Building the `Value` Class
+## 12. Building the `Value` Class
 
 The notebook implements a small automatic differentiation engine around a `Value` object. Each object represents a scalar value and stores the information needed to propagate gradients through the graph.
 
-### 11.1 Core Attributes
+### 12.1 Core Attributes
 
 - **`data`:** The numerical value represented by the object.
 - **`grad`:** The gradient accumulated for that value. It starts at zero.
@@ -242,7 +311,7 @@ The notebook implements a small automatic differentiation engine around a `Value
 
 Together, these attributes store both the numerical computation and its history.
 
-### 11.2 Operator Overloading
+### 12.2 Operator Overloading
 
 Operator overloading lets expressions involving `Value` objects behave like ordinary arithmetic while also recording their computational history.
 
@@ -264,7 +333,7 @@ return result node
 
 Refer to the notebook for the complete `Value` class implementation.
 
-## 12. Topological Sorting
+## 13. Topological Sorting
 
 A computational graph must be traversed in an order that respects its dependencies. A node should receive all gradient contributions from operations that depend on it before its own backward rule is processed.
 
@@ -274,7 +343,7 @@ The notebook's `build_topo()` method uses graph traversal and a visited set to b
 
 The order of independent input nodes may vary; what matters is that dependencies are respected.
 
-## 13. Automatic Backpropagation
+## 14. Automatic Backpropagation
 
 The `backward()` method connects the graph traversal and the local backward rules into one process.
 
@@ -297,7 +366,7 @@ for node in reverse(topological_order):
 
 This turns a sequence of local derivative rules into automatic gradient propagation across the complete recorded graph.
 
-## 14. Multiple-Path Test
+## 15. Multiple-Path Test
 
 The notebook tests gradient accumulation using:
 
@@ -320,7 +389,7 @@ $$\frac{\partial L}{\partial b} = a = 2$$
 
 This test checks that the automatic differentiation engine adds gradient contributions when a variable appears in multiple places in the expression.
 
-## 15. Gradient Checking
+## 16. Gradient Checking
 
 Gradient checking compares gradients produced by the automatic differentiation engine with independently calculated numerical approximations.
 
@@ -338,14 +407,15 @@ The notebook compares these numerical estimates with the gradients from `Value.b
 
 Small differences are expected because numerical differentiation uses finite precision and an approximation. This check provides evidence that the implemented backward rules work for the tested expression; it does not prove correctness for every possible graph or operation.
 
-## 16. Notebook Outcome
+## 17. Notebook Outcome
 
 By the end of this notebook, we have studied the mathematical behavior of a single neuron and the foundations of learning through gradients. We then used those ideas to build and test a small scalar automatic differentiation engine.
 
 **Concepts covered:**
 
+- Biological vs artificial neuron comparison.
 - Artificial neurons, inputs, weights, and bias.
-- Weighted sums and activation functions: ReLU and sigmoid.
+- Weighted sums and activation functions: ReLU, sigmoid, tanh, and linear.
 - Why neural networks need non-linearity.
 - Squared-error loss and derivatives.
 - The chain rule and gradient descent.
