@@ -6,6 +6,8 @@ The goal of this repository is to develop a deep understanding of how neural net
 
 Rather than relying entirely on high-level frameworks, this journey focuses on understanding the underlying concepts before using abstractions such as PyTorch.
 
+---
+
 ## Table of Contents
 
 - [Learning Roadmap](#learning-roadmap)
@@ -28,58 +30,62 @@ Rather than relying entirely on high-level frameworks, this journey focuses on u
 
 ## Learning Roadmap
 
-The curriculum is organized into **8 progressive stages** and **15 focused Colab notebooks**. Each stage builds upon the previous one, while supporting notebooks give substantial implementations and related topics enough room.
+The curriculum is organized into **8 progressive stages and 15 focused Colab notebooks**. Each stage builds upon the previous one, while supporting notebooks give substantial implementations and related topics enough room.
 
-The eight stages are the fixed learning roadmap. The 15 notebooks are the planned physical organization of that roadmap.
+The eight stages form the fixed learning roadmap. The 15 notebooks represent the planned physical organization of that roadmap.
 
 ### Notebook Directory
 
-| Stage | Notebook | Main focus |
-|-------|----------|------------|
-| 01 | [01_mathematical_neuron](01_mathematical_neuron/01_mathematical_neuron.ipynb) | Mathematical foundations of a neuron |
-| 02A | [02_automatic_differentiation](02_automatic_differentiation/02_automatic_differentiation.ipynb) | Derivatives, chain rule and backpropagation |
-| 02B | [02_micrograd_engine](02_automatic_differentiation/02_micrograd_engine.ipynb) | Building an automatic differentiation engine |
-| 03 | [03_multilayer_perceptron](03_multilayer_perceptron/03_multilayer_perceptron.ipynb) | Building and understanding an MLP |
-| 04 | [04_optimization_and_training](04_optimization_and_training/04_optimization_and_training.ipynb) | Optimizing and training neural networks |
-| 05A | [05_numpy_fundamentals](05_neural_networks_with_numpy/05_numpy_fundamentals.ipynb) | NumPy, arrays and vectorized operations |
-| 05B | [05_neural_network_from_scratch](05_neural_networks_with_numpy/05_neural_network_from_scratch.ipynb) | Manual backpropagation and a complete NumPy network |
-| 06A | [06_pytorch_fundamentals](06_neural_networks_with_pytorch/06_pytorch_fundamentals.ipynb) | PyTorch tensors, autograd and modules |
-| 06B | [06_model_training_and_evaluation](06_neural_networks_with_pytorch/06_model_training_and_evaluation.ipynb) | Training workflows and model evaluation |
-| 07A | [07_cnn_fundamentals](07_convolutional_neural_networks/07_cnn_fundamentals.ipynb) | Image representation and convolution mathematics |
-| 07B | [07_cnn_implementation](07_convolutional_neural_networks/07_cnn_implementation.ipynb) | CNN architectures and practical implementation |
-| 08A | [08_rnn_lstm_gru](08_sequence_models_and_transformers/08_rnn_lstm_gru.ipynb) | Recurrent neural networks |
-| 08B | [08_embeddings_and_language_models](08_sequence_models_and_transformers/08_embeddings_and_language_models.ipynb) | Tokenization, embeddings and language models |
-| 08C | [08_attention_mechanism](08_sequence_models_and_transformers/08_attention_mechanism.ipynb) | Attention and self-attention |
-| 08D | [08_transformers_and_gpt](08_sequence_models_and_transformers/08_transformers_and_gpt.ipynb) | Transformer architecture and a small GPT |
+All practical notebooks live under [`notebooks/`](notebooks/), organized into numbered stage directories. Each stage has a corresponding theory document under [`theory/`](theory/), using the same stage number.
 
-> Notebook links will become active as the corresponding Colab notebooks are created and committed to the repository.
+| Stage | Notebook | Theory | Main Focus |
+|---|---|---|---|
+| 01 | [01_mathematical_neuron](notebooks/01_mathematical_neuron/01_mathematical_neuron.ipynb) | [01_mathematical_neuron.md](theory/01_mathematical_neuron.md) | Mathematical foundations of a neuron |
+| 02A | [02_automatic_differentiation](notebooks/02_automatic_differentiation/02_automatic_differentiation.ipynb) | [02_automatic_differentiation.md](theory/02_automatic_differentiation.md) | Derivatives, chain rule and backpropagation |
+| 02B | [02_micrograd_engine](notebooks/02_automatic_differentiation/02_micrograd_engine.ipynb) | [02_automatic_differentiation.md](theory/02_automatic_differentiation.md) | Building an automatic differentiation engine |
+| 03 | [03_multilayer_perceptron](notebooks/03_multilayer_perceptron/03_multilayer_perceptron.ipynb) | [03_multilayer_perceptron.md](theory/03_multilayer_perceptron.md) | Building and understanding an MLP |
+| 04 | [04_optimization_and_training](notebooks/04_optimization_and_training/04_optimization_and_training.ipynb) | [04_optimization_and_training.md](theory/04_optimization_and_training.md) | Optimizing and training neural networks |
+| 05A | [05_numpy_fundamentals](notebooks/05_neural_networks_with_numpy/05_numpy_fundamentals.ipynb) | [05_neural_networks_with_numpy.md](theory/05_neural_networks_with_numpy.md) | NumPy, arrays and vectorized operations |
+| 05B | [05_neural_network_from_scratch](notebooks/05_neural_networks_with_numpy/05_neural_network_from_scratch.ipynb) | [05_neural_networks_with_numpy.md](theory/05_neural_networks_with_numpy.md) | Manual backpropagation and a complete NumPy network |
+| 06A | [06_pytorch_fundamentals](notebooks/06_neural_networks_with_pytorch/06_pytorch_fundamentals.ipynb) | [06_neural_networks_with_pytorch.md](theory/06_neural_networks_with_pytorch.md) | PyTorch tensors, autograd and modules |
+| 06B | [06_model_training_and_evaluation](notebooks/06_neural_networks_with_pytorch/06_model_training_and_evaluation.ipynb) | [06_neural_networks_with_pytorch.md](theory/06_neural_networks_with_pytorch.md) | Training workflows and model evaluation |
+| 07A | [07_cnn_fundamentals](notebooks/07_convolutional_neural_networks/07_cnn_fundamentals.ipynb) | [07_convolutional_neural_networks.md](theory/07_convolutional_neural_networks.md) | Image representation and convolution mathematics |
+| 07B | [07_cnn_implementation](notebooks/07_convolutional_neural_networks/07_cnn_implementation.ipynb) | [07_convolutional_neural_networks.md](theory/07_convolutional_neural_networks.md) | CNN architectures and practical implementation |
+| 08A | [08_rnn_lstm_gru](notebooks/08_sequence_models_and_transformers/08_rnn_lstm_gru.ipynb) | [08_sequence_models_and_transformers.md](theory/08_sequence_models_and_transformers.md) | Recurrent neural networks |
+| 08B | [08_embeddings_and_language_models](notebooks/08_sequence_models_and_transformers/08_embeddings_and_language_models.ipynb) | [08_sequence_models_and_transformers.md](theory/08_sequence_models_and_transformers.md) | Tokenization, embeddings and language models |
+| 08C | [08_attention_mechanism](notebooks/08_sequence_models_and_transformers/08_attention_mechanism.ipynb) | [08_sequence_models_and_transformers.md](theory/08_sequence_models_and_transformers.md) | Attention and self-attention |
+| 08D | [08_transformers_and_gpt](notebooks/08_sequence_models_and_transformers/08_transformers_and_gpt.ipynb) | [08_sequence_models_and_transformers.md](theory/08_sequence_models_and_transformers.md) | Transformer architecture and a small GPT |
+
+> Notebook links will become active as the corresponding Colab notebooks are created and committed to the repository. Theory documents exist for all eight stages; only Stage 01 is currently written, while the others are placeholders.
 
 ---
 
-### Stage 01 — Mathematical Neuron
+## Stage 01 — Mathematical Neuron
 
-**Notebook:** `01_mathematical_neuron/01_mathematical_neuron.ipynb`
+**Status:** Complete
+
+**Notebook:** `notebooks/01_mathematical_neuron/01_mathematical_neuron.ipynb`
+
+**Theory:** [theory/01_mathematical_neuron.md](theory/01_mathematical_neuron.md)
 
 **Objective:** Understand the mathematical foundations of an artificial neuron and how it processes information.
 
-**Topics**
+**Topics:**
 
-- [ ] Biological vs Artificial Neurons — brief explicit comparison
+- [x] Biological vs Artificial Neurons — brief explicit comparison
 - [x] Inputs, Weights and Bias
 - [x] Weighted Summation
-- [ ] Activation Functions
+- [x] Activation Functions
   - [x] Sigmoid
   - [x] ReLU
-  - [ ] Tanh
-  - [ ] Linear
+  - [x] Tanh
+  - [x] Linear
 - [x] Forward Propagation
 - [x] Mathematical Representation of a Neuron
 - [x] Implementing a Single Neuron in Python
 - [x] Understanding Neuron Outputs
 
-> **Progress note:** The existing notebook already covers the checked topics. The biological/artificial comparison needs an explicit treatment, and Tanh and Linear activations remain to be added. The introductory gradient and loss material below is prior exposure, not a substitute for completing Stage 02.
-
-**Additional Introductory Concepts Already Explored**
+**Additional introductory concepts already explored** (prior exposure only, not a substitute for completing Stage 02):
 
 - [x] Squared Error / Loss — introductory exposure
 - [x] Derivatives and Gradients — introductory exposure
@@ -95,15 +101,17 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 
 ---
 
-### Stage 02 — Automatic Differentiation & Micrograd
+## Stage 02 — Automatic Differentiation & Micrograd
 
-#### 02A. Automatic Differentiation
+### 02A. Automatic Differentiation
 
-**Notebook:** `02_automatic_differentiation/02_automatic_differentiation.ipynb`
+**Notebook:** `notebooks/02_automatic_differentiation/02_automatic_differentiation.ipynb`
+
+**Theory:** [theory/02_automatic_differentiation.md](theory/02_automatic_differentiation.md) (placeholder)
 
 **Objective:** Develop a solid mathematical understanding of derivatives, gradients and backpropagation before implementing an automatic differentiation engine.
 
-**Topics**
+**Topics:**
 
 - [ ] Derivatives and Gradients — deeper understanding
 - [ ] Chain Rule
@@ -114,15 +122,15 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 - [ ] Automatic Differentiation
 - [ ] Understanding how gradients propagate through a computation
 
-#### 02B. Micrograd Engine
+### 02B. Micrograd Engine
 
-**Notebook:** `02_automatic_differentiation/02_micrograd_engine.ipynb`
+**Notebook:** `notebooks/02_automatic_differentiation/02_micrograd_engine.ipynb`
 
 **Objective:** Implement a small automatic differentiation engine and understand how its components work together.
 
-**Topics**
+**Topics:**
 
-- [ ] Building a Value Class
+- [ ] Building a `Value` Class
 - [ ] Tracking values and their operation history
 - [ ] Operator Overloading
 - [ ] Addition and Multiplication Gradients
@@ -138,13 +146,15 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 
 ---
 
-### Stage 03 — Multilayer Perceptron (MLP)
+## Stage 03 — Multilayer Perceptron (MLP)
 
-**Notebook:** `03_multilayer_perceptron/03_multilayer_perceptron.ipynb`
+**Notebook:** `notebooks/03_multilayer_perceptron/03_multilayer_perceptron.ipynb`
+
+**Theory:** [theory/03_multilayer_perceptron.md](theory/03_multilayer_perceptron.md) (placeholder)
 
 **Objective:** Extend the mathematical neuron into a complete multilayer neural network and understand how information flows through it.
 
-**Topics**
+**Topics:**
 
 - [ ] Single Neuron vs Multiple Neurons
 - [ ] Layers and Network Architecture
@@ -166,11 +176,15 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 
 ---
 
-### Stage 04 — Optimization & Neural Network Training
+## Stage 04 — Optimization & Neural Network Training
 
-**Notebook:** `04_optimization_and_training/04_optimization_and_training.ipynb`
+**Notebook:** `notebooks/04_optimization_and_training/04_optimization_and_training.ipynb`
+
+**Theory:** [theory/04_optimization_and_training.md](theory/04_optimization_and_training.md) (placeholder)
 
 **Objective:** Understand how neural networks learn by minimizing loss and updating their parameters.
+
+**Topics:**
 
 **Loss Functions**
 
@@ -221,15 +235,17 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 
 ---
 
-### Stage 05 — Neural Networks from Scratch with NumPy
+## Stage 05 — Neural Networks from Scratch with NumPy
 
-#### 05A. NumPy Fundamentals
+### 05A. NumPy Fundamentals
 
-**Notebook:** `05_neural_networks_with_numpy/05_numpy_fundamentals.ipynb`
+**Notebook:** `notebooks/05_neural_networks_with_numpy/05_numpy_fundamentals.ipynb`
+
+**Theory:** [theory/05_neural_networks_with_numpy.md](theory/05_neural_networks_with_numpy.md) (placeholder)
 
 **Objective:** Build the array and matrix-operation foundations needed to implement neural networks efficiently with NumPy.
 
-**Topics**
+**Topics:**
 
 - [ ] NumPy Fundamentals for Deep Learning
 - [ ] Arrays, Vectors and Matrices
@@ -243,11 +259,13 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 - [ ] Vectorized Forward Propagation
 - [ ] Layer-wise Computation
 
-#### 05B. Neural Network from Scratch
+### 05B. Neural Network from Scratch
 
-**Notebook:** `05_neural_networks_with_numpy/05_neural_network_from_scratch.ipynb`
+**Notebook:** `notebooks/05_neural_networks_with_numpy/05_neural_network_from_scratch.ipynb`
 
 **Objective:** Implement and train a complete neural network using NumPy, including manual matrix-based backpropagation.
+
+**Topics:**
 
 **Forward Propagation**
 
@@ -279,13 +297,17 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 
 ---
 
-### Stage 06 — Neural Networks with PyTorch
+## Stage 06 — Neural Networks with PyTorch
 
-#### 06A. PyTorch Fundamentals
+### 06A. PyTorch Fundamentals
 
-**Notebook:** `06_neural_networks_with_pytorch/06_pytorch_fundamentals.ipynb`
+**Notebook:** `notebooks/06_neural_networks_with_pytorch/06_pytorch_fundamentals.ipynb`
+
+**Theory:** [theory/06_neural_networks_with_pytorch.md](theory/06_neural_networks_with_pytorch.md) (placeholder)
 
 **Objective:** Understand PyTorch's tensor system, automatic differentiation and neural-network building blocks.
+
+**Topics:**
 
 **PyTorch Fundamentals**
 
@@ -315,11 +337,13 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 - [ ] Optimizers
 - [ ] Model Architecture
 
-#### 06B. Model Training and Evaluation
+### 06B. Model Training and Evaluation
 
-**Notebook:** `06_neural_networks_with_pytorch/06_model_training_and_evaluation.ipynb`
+**Notebook:** `notebooks/06_neural_networks_with_pytorch/06_model_training_and_evaluation.ipynb`
 
 **Objective:** Build practical training workflows and evaluate trained models reliably.
+
+**Topics:**
 
 **Training Pipeline**
 
@@ -352,13 +376,17 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 
 ---
 
-### Stage 07 — Convolutional Neural Networks (CNN)
+## Stage 07 — Convolutional Neural Networks (CNN)
 
-#### 07A. CNN Fundamentals
+### 07A. CNN Fundamentals
 
-**Notebook:** `07_convolutional_neural_networks/07_cnn_fundamentals.ipynb`
+**Notebook:** `notebooks/07_convolutional_neural_networks/07_cnn_fundamentals.ipynb`
+
+**Theory:** [theory/07_convolutional_neural_networks.md](theory/07_convolutional_neural_networks.md) (placeholder)
 
 **Objective:** Understand how neural networks process images and extract spatial features through convolutional operations.
+
+**Topics:**
 
 **Computer Vision Foundations**
 
@@ -389,11 +417,13 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 - [ ] Fully Connected Layers
 - [ ] CNN Architecture and Data Flow
 
-#### 07B. CNN Implementation
+### 07B. CNN Implementation
 
-**Notebook:** `07_convolutional_neural_networks/07_cnn_implementation.ipynb`
+**Notebook:** `notebooks/07_convolutional_neural_networks/07_cnn_implementation.ipynb`
 
 **Objective:** Implement, train and evaluate CNN models, and understand techniques used in practical computer vision.
+
+**Topics:**
 
 **CNN Training Techniques**
 
@@ -418,15 +448,17 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 
 ---
 
-### Stage 08 — Sequence Models & Transformers
+## Stage 08 — Sequence Models & Transformers
 
-#### 08A. RNN, LSTM and GRU
+### 08A. RNN, LSTM and GRU
 
-**Notebook:** `08_sequence_models_and_transformers/08_rnn_lstm_gru.ipynb`
+**Notebook:** `notebooks/08_sequence_models_and_transformers/08_rnn_lstm_gru.ipynb`
+
+**Theory:** [theory/08_sequence_models_and_transformers.md](theory/08_sequence_models_and_transformers.md) (placeholder)
 
 **Objective:** Understand how neural networks process sequential data and preserve information across time steps.
 
-**Topics**
+**Topics:**
 
 - [ ] Sequential Data
 - [ ] Recurrent Neural Networks (RNN)
@@ -440,13 +472,13 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 - [ ] Gated Recurrent Units (GRU)
 - [ ] Gradient Clipping
 
-#### 08B. Embeddings and Language Models
+### 08B. Embeddings and Language Models
 
-**Notebook:** `08_sequence_models_and_transformers/08_embeddings_and_language_models.ipynb`
+**Notebook:** `notebooks/08_sequence_models_and_transformers/08_embeddings_and_language_models.ipynb`
 
 **Objective:** Understand how text is represented numerically and how language models learn to predict tokens.
 
-**Topics**
+**Topics:**
 
 - [ ] Introduction to Language Models
 - [ ] Tokenization
@@ -460,13 +492,13 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 - [ ] Language Model Training
 - [ ] Training and Evaluating Language Models
 
-#### 08C. Attention Mechanism
+### 08C. Attention Mechanism
 
-**Notebook:** `08_sequence_models_and_transformers/08_attention_mechanism.ipynb`
+**Notebook:** `notebooks/08_sequence_models_and_transformers/08_attention_mechanism.ipynb`
 
 **Objective:** Understand attention as a mechanism for relating different positions in a sequence.
 
-**Topics**
+**Topics:**
 
 - [ ] Introduction to Attention
 - [ ] Self-Attention
@@ -477,13 +509,13 @@ The eight stages are the fixed learning roadmap. The 15 notebooks are the planne
 - [ ] Causal Masking
 - [ ] Positional Encoding
 
-#### 08D. Transformers and GPT
+### 08D. Transformers and GPT
 
-**Notebook:** `08_sequence_models_and_transformers/08_transformers_and_gpt.ipynb`
+**Notebook:** `notebooks/08_sequence_models_and_transformers/08_transformers_and_gpt.ipynb`
 
 **Objective:** Understand the Transformer architecture and build, train and use a small GPT-style language model.
 
-**Topics**
+**Topics:**
 
 - [ ] Transformer Architecture
 - [ ] Encoder and Decoder
@@ -513,8 +545,6 @@ Every major concept follows the same learning sequence:
 
 The emphasis is on understanding rather than simply reproducing tutorial code.
 
----
-
 ## Teaching Principles
 
 - Learn one concept at a time.
@@ -528,8 +558,6 @@ The emphasis is on understanding rather than simply reproducing tutorial code.
 - Track topics as pending, partially completed or completed.
 - A topic is not complete merely because it has been mentioned; provide the required explanation, implementation and experimentation.
 
----
-
 ## Curriculum and Repository Rules
 
 - The eight stages and their topic lists form the curriculum's single source of truth.
@@ -542,45 +570,53 @@ The emphasis is on understanding rather than simply reproducing tutorial code.
 - When a topic is moved or a notebook is reorganized with approval, update this README so the concept remains easy to locate.
 - Use the checkboxes to track actual learning progress, not just whether a topic has been introduced.
 
----
-
 ## Planned Repository Structure
+
+The following tree represents the intended organization of the repository as the curriculum progresses. Notebooks that have not yet been created are planned entries, not missing completed work.
+
+- `notebooks/` contains all practical Jupyter notebooks, organized into numbered stage directories.
+- `theory/` contains theoretical Markdown files, organized by matching stage numbers.
+- Matching numbers connect each practical notebook to its corresponding theory document.
 
 ```text
 neural-networks-from-scratch/
 │
 ├── README.md
 │
-├── 01_mathematical_neuron/
-│   └── 01_mathematical_neuron.ipynb
+├── notebooks/
+│   ├── 01_mathematical_neuron/
+│   │   └── 01_mathematical_neuron.ipynb
+│   ├── 02_automatic_differentiation/
+│   │   ├── 02_automatic_differentiation.ipynb
+│   │   └── 02_micrograd_engine.ipynb
+│   ├── 03_multilayer_perceptron/
+│   │   └── 03_multilayer_perceptron.ipynb
+│   ├── 04_optimization_and_training/
+│   │   └── 04_optimization_and_training.ipynb
+│   ├── 05_neural_networks_with_numpy/
+│   │   ├── 05_numpy_fundamentals.ipynb
+│   │   └── 05_neural_network_from_scratch.ipynb
+│   ├── 06_neural_networks_with_pytorch/
+│   │   ├── 06_pytorch_fundamentals.ipynb
+│   │   └── 06_model_training_and_evaluation.ipynb
+│   ├── 07_convolutional_neural_networks/
+│   │   ├── 07_cnn_fundamentals.ipynb
+│   │   └── 07_cnn_implementation.ipynb
+│   └── 08_sequence_models_and_transformers/
+│       ├── 08_rnn_lstm_gru.ipynb
+│       ├── 08_embeddings_and_language_models.ipynb
+│       ├── 08_attention_mechanism.ipynb
+│       └── 08_transformers_and_gpt.ipynb
 │
-├── 02_automatic_differentiation/
-│   ├── 02_automatic_differentiation.ipynb
-│   └── 02_micrograd_engine.ipynb
-│
-├── 03_multilayer_perceptron/
-│   └── 03_multilayer_perceptron.ipynb
-│
-├── 04_optimization_and_training/
-│   └── 04_optimization_and_training.ipynb
-│
-├── 05_neural_networks_with_numpy/
-│   ├── 05_numpy_fundamentals.ipynb
-│   └── 05_neural_network_from_scratch.ipynb
-│
-├── 06_neural_networks_with_pytorch/
-│   ├── 06_pytorch_fundamentals.ipynb
-│   └── 06_model_training_and_evaluation.ipynb
-│
-├── 07_convolutional_neural_networks/
-│   ├── 07_cnn_fundamentals.ipynb
-│   └── 07_cnn_implementation.ipynb
-│
-└── 08_sequence_models_and_transformers/
-    ├── 08_rnn_lstm_gru.ipynb
-    ├── 08_embeddings_and_language_models.ipynb
-    ├── 08_attention_mechanism.ipynb
-    └── 08_transformers_and_gpt.ipynb
+└── theory/
+    ├── 01_mathematical_neuron.md
+    ├── 02_automatic_differentiation.md
+    ├── 03_multilayer_perceptron.md
+    ├── 04_optimization_and_training.md
+    ├── 05_neural_networks_with_numpy.md
+    ├── 06_neural_networks_with_pytorch.md
+    ├── 07_convolutional_neural_networks.md
+    └── 08_sequence_models_and_transformers.md
 ```
 
 ---

@@ -1,6 +1,6 @@
 # Neural Networks — Basics
 
-This document explains the theory and reasoning behind the concepts explored in [`01_mathematical_neuron.ipynb`](01_mathematical_neuron.ipynb). The notebook contains the full Python implementation, calculations, plots, and experiments. This file focuses on **what each concept means, why it is needed, and how the pieces connect**.
+This document explains the theory and reasoning behind the concepts explored in [`01_mathematical_neuron.ipynb`](../notebooks/01_mathematical_neuron/01_mathematical_neuron.ipynb). The notebook contains the full Python implementation, calculations, plots, and experiments. This file focuses on **what each concept means, why it is needed, and how the pieces connect**.
 
 > **Implementation reference:** Refer to `01_mathematical_neuron.ipynb` for the complete code and executed examples. Only small pseudocode sketches are included here.
 
@@ -434,4 +434,4 @@ By the end of this notebook, we have studied the mathematical behavior of a sing
 
 ## Implementation
 
-All Python code, cell-by-cell experiments, numerical outputs, and visualizations are in [`01_mathematical_neuron.ipynb`](01_mathematical_neuron.ipynb). This Markdown file is the theory companion; use the notebook as the source for implementation details.
+All Python code, cell-by-cell experiments, numerical outputs, and visualizations are in [`01_mathematical_neuron.ipynb`](../notebooks/01_mathematical_neuron/01_mathematical_neuron.ipynb). This Markdown file is the theory companion; use the notebook as the source for implementation details.
