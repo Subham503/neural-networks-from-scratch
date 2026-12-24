@@ -113,7 +113,7 @@ All practical notebooks live under [`notebooks/`](notebooks/), organized into nu
 
 **Topics:**
 
-- [ ] Derivatives and Gradients — deeper understanding
+- [x] Derivatives and Gradients — deeper understanding
 - [ ] Chain Rule
 - [ ] Computational Graphs
 - [ ] Gradient Flow
